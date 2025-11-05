@@ -1,0 +1,108 @@
+:root{
+  --max-w: 1440px;
+  --container-padding: 16px;
+  --bg: #f7f9fc;
+  --card: #fff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --open: #16a34a;
+  --progress: #f59e0b;
+  --closed: #6b7280;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+.container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:24px;
+}
+
+.site-header, .site-footer{
+  background:transparent;
+  padding:12px 0;
+}
+.header-inner, .footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand-link{font-weight:700; font-size:1.2rem; text-decoration:none; color:var(--accent)}
+.nav {display:flex; gap:12px; align-items:center;}
+.nav-link{ text-decoration:none; color:inherit; padding:8px; border-radius:8px}
+.nav-link.cta{ background:var(--accent); color:#fff; padding:8px 12px}
+.btn{ background:var(--accent); color:#fff; padding:8px 12px; border:none; border-radius:8px; cursor:pointer}
+.btn-outline{ background:transparent; border:1px solid rgba(0,0,0,0.08)}
+.btn-ghost{ background:transparent; border:1px solid rgba(0,0,0,0.04)}
+.btn-sm{ padding:6px 8px; font-size:0.85rem}
+.btn-danger{ background:#ef4444 }
+
+.app-root{ display:flex; min-height:100vh; flex-direction:column}
+main.container{ flex:1; width:100%}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:visible;
+  padding:48px 0 24px;
+}
+.hero-inner{ display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.hero-content{flex:1; min-width:280px}
+.hero-content h1{font-size:2rem; margin:0 0 12px}
+.lead{ color:var(--muted) }
+.hero-visual{ position:relative; width:320px; height:160px; min-width:240px}
+.hero-wave{ width:100%; height:100px; fill:rgba(37,99,235,0.08); position:absolute; bottom:-30px; left:0 }
+
+/* decorative circles */
+.decor{ position:absolute; border-radius:9999px; opacity:0.95; }
+.circle-1{ width:80px; height:80px; background: rgba(37,99,235,0.12); top:-20px; right:20px; }
+.circle-2{ width:50px; height:50px; background: rgba(99,102,241,0.08); bottom:10px; left: -10px; }
+
+/* features grid */
+.features{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:40px}
+.card{ background:var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,42,0.06) }
+.stat-num{ font-size:1.6rem; font-weight:700; margin-top:8px}
+
+/* status tags */
+.tag{ display:inline-block; padding:4px 8px; border-radius:999px; font-size:0.8rem; text-transform:capitalize}
+.tag-open{ background: rgba(16,185,129,0.12); color:var(--open)}
+.tag-progress{ background: rgba(245,158,11,0.12); color:var(--progress)}
+.tag-closed{ background: rgba(107,114,128,0.12); color:var(--closed)}
+
+/* forms */
+.auth-page{ max-width:720px; margin:0 auto; padding:24px}
+label{ display:block; margin-bottom:12px; font-weight:600 }
+input, textarea, select{ display:block; width:100%; padding:10px; border-radius:8px; border:1px solid #e5e7eb; margin-top:6px; font-size:1rem }
+.field-error{ color:#ef4444; margin-top:6px; font-size:0.9rem}
+
+/* layouts */
+.grid{ display:grid; gap:16px }
+.stats-grid{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:16px }
+.two-col{ grid-template-columns: 1fr 1fr; gap:20px }
+.ticket-list{ display:flex; flex-direction:column; gap:12px; margin-top:12px }
+.ticket-card .ticket-header{ display:flex; justify-content:space-between; align-items:center }
+
+/* toast */
+.toast-wrapper{ position:fixed; bottom:24px; right:24px; display:flex; flex-direction:column; gap:8px; z-index:999; }
+.toast{ background:#fff; padding:10px 12px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.08) }
+.toast-error{ border-left:4px solid #ef4444 }
+.toast-success{ border-left:4px solid #10b981 }
+
+/* responsive */
+@media (max-width:900px){
+  .two-col{ grid-template-columns: 1fr }
+  .hero-inner{ flex-direction:column; align-items:flex-start }
+  .hero-visual{ width:100%; height:160px }
+}
+:focus{outline:3px solid rgba(37,99,235,0.2); outline-offset:2px}
+.muted{ color:var(--muted) }
